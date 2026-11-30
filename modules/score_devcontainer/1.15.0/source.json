@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-idQiy44Mibh2A4IB/hZnTp9mRKrKu+aNiLTl53t/fm0=",
+    "strip_prefix": "devcontainer-1.15.0",
+    "url": "https://github.com/eclipse-score/devcontainer/archive/refs/tags/v1.15.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-MCGxC88kvjbXdDAa/q6CMwJT6Hhox+JUnLcq5PLY0dk="
+    }
+}
