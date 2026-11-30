@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-GhyIjd9/I/qxeC8CMHNOp1JS9dwytZSJ1mJKleK/CDk=",
+    "strip_prefix": "score-0.7.8",
+    "url": "https://github.com/eclipse-score/score/archive/refs/tags/v0.7.8.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-E1BAQf86ZKRgxM5VtxQMJQN/vQS/TdMNN9JqFZBwr7g="
+    }
+}
