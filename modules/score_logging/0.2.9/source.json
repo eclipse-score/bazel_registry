@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-mNCkVnjchvOsStMK1TF3668oQTR/zJ5xu8ZnTWQLAg0=",
+    "strip_prefix": "logging-0.2.9",
+    "url": "https://github.com/eclipse-score/logging/archive/refs/tags/v0.2.9.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-wXitNHRvZLifS4I9A7BhPmiBBW6vSejrTiq3Gj2Mz64="
+    }
+}
