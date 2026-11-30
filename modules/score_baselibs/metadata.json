@@ -9,10 +9,16 @@
             "github_user_id": 2698858
         },
         {
-            "name": "Anton Krivoborodov",
-            "email": "anton.krivoborodov@bmw.de",
-            "github": "antonkri",
-            "github_user_id": 63401640
+            "name": "Florian Baeuerle",
+            "email": "florian.baeuerle@bmw.de",
+            "github": "fbaeuerle",
+            "github_user_id": 2960691
+        },
+        {
+            "name": "Mihajlo Katancevic",
+            "email": "mihajlo.katancevic@bmw.de",
+            "github": "mihajlo-k",
+            "github_user_id": 62612891
         }
     ],
     "repository": [
