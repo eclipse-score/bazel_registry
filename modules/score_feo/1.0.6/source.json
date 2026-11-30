@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-2tEIFw3d6XjWfconNIMhHLIHqIh05ytnhg6eMGiJw9Y=",
+    "strip_prefix": "feo-1.0.6",
+    "url": "https://github.com/eclipse-score/feo/archive/refs/tags/v1.0.6.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-YUuTLld6vMyw2rHkVG6Rpa0QH6CCeaMiqw4Ldil1AQo="
+    }
+}
