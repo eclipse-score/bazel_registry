@@ -1,0 +1,17 @@
+{
+    "homepage": "https://github.com/eclipse-opensovd/classic-diagnostic-adapter",
+    "periodic-pull": true,
+    "maintainers": [
+        {
+            "name": "Frank Scholter Peres",
+            "email": "frank.scholter_peres@mercedes-benz.com",
+            "github": "FScholPer",
+            "github_user_id": 145544737
+        }
+    ],
+    "repository": [
+        "github:eclipse-opensovd/classic-diagnostic-adapter"
+    ],
+    "versions": [],
+    "yanked_versions": {}
+}
