@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-2WVS9wKErEcpHJ4ebmuOJWIeA4SR6YPAK6E7QQqa3l8=",
+    "strip_prefix": "diagnostics-0.4.0",
+    "url": "https://github.com/eclipse-score/diagnostics/archive/refs/tags/v0.4.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-wFs+Yk1R1NckiiK94scCGE1pCGFM424m3IAHK8KPGYw="
+    }
+}

@@ -1,0 +1,362 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+module(name = "score_diagnostics",
+    version = "0.4.0"
+)
+
+# Core, CDA and mbedtls-rs are fetched as plain source archives, not as Bazel modules, so
+# their pins stay in this module and consumers see only score_diagnostics. Their own
+# MODULE.bazel is not evaluated: the crate universes they declare are repeated below.
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+# CDA main. It contains the QNX support (eclipse-opensovd/classic-diagnostic-adapter#779) and the
+# crate-universe lockfiles for downstream consumers (#776).
+http_archive(
+    name = "classic-diagnostic-adapter",
+    integrity = "sha256-s6GO802dF2ylKCofUTzFta2gbmDxZGSpYeeJqxVlCZw=",
+    strip_prefix = "classic-diagnostic-adapter-14d785915032e4fffdd57918067ea02bf7b1e88f",
+    urls = ["https://github.com/eclipse-opensovd/classic-diagnostic-adapter/archive/14d785915032e4fffdd57918067ea02bf7b1e88f.tar.gz"],
+)
+
+# The CDA requirements that docs/components/cda refines, as S-CORE needs in a docs bundle.
+cda_requirements = use_repo_rule("//score/opensovd-cda:cda_requirements.bzl", "cda_requirements")
+
+cda_requirements(
+    name = "cda_requirements",
+    srcs = ["@classic-diagnostic-adapter//:docs/02_requirements/02_sovd.rst"],
+    docs_url = "https://eclipse-opensovd.github.io/classic-diagnostic-adapter",
+    requirements = {
+        "req~sovd-api-faults-endpoint": "comp_req__cda__upstream_faults",
+        "req~sovd-api-http-server-port": "comp_req__cda__upstream_http_port",
+        "req~sovd-api-lock-api": "comp_req__cda__upstream_lock_api",
+        "req~sovd-api-lock-ecu-enforcement": "comp_req__cda__upstream_lock_ecu",
+        "req~sovd-api-operations-handling": "comp_req__cda__upstream_operations",
+        "req~sovd-api-standardized-resource-collection-mapping": "comp_req__cda__upstream_resource_mapping",
+    },
+)
+
+http_archive(
+    name = "mbedtls-rs",
+    integrity = "sha256-NQxu0aCvsyG5wTud2ibdFhZJarDChmJeqEVLOLOowQw=",
+    strip_prefix = "mbedtls-rs-550462fca12e67d7581085d0417aa11371029c84",
+    urls = ["https://github.com/eclipse-opensovd/mbedtls-rs/archive/550462fca12e67d7581085d0417aa11371029c84.tar.gz"],
+)
+
+# opensovd-core feat/score-integration, which contains eclipse-opensovd/opensovd-core#304. It includes the
+# embeddable gateway runner, the public mDNS target, the public client, server and shared dependency
+# targets, Client::authorize, Core-owned platform settings for crate dependencies on QNX and
+# Core's own QNX patches of external crates.
+http_archive(
+    name = "opensovd_core",
+    integrity = "sha256-Lp8pB/34/5vbG8B6GH/x0/s2NtAyxbUpwLh0oF0yvfI=",
+    strip_prefix = "opensovd-core-d5627fd163f66496ac0e89a4d0718dd94b78bcc7",
+    urls = ["https://github.com/eclipse-opensovd/opensovd-core/archive/d5627fd163f66496ac0e89a4d0718dd94b78bcc7.tar.gz"],
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+
+# Not used directly. The classic-diagnostic-adapter dependency graph builds glib
+# with rules_foreign_cc; versions before 0.17.0 bootstrap pkg-config from glib
+# (BootstrapPkgConfig), which fails with the hermetic GCC toolchain because glib
+# uses GNU 'asm' extensions that -std=c11 rejects. 0.17.0 uses pkgconf instead.
+# As root module this bazel_dep raises the resolved version to at least 0.17.0.
+bazel_dep(name = "rules_foreign_cc", version = "0.17.0")
+bazel_dep(name = "rules_pkg", version = "1.1.0")
+
+# The crate universes of Core, CDA and mbedtls-rs, as declared in their own MODULE.bazel. Keep them in
+# sync when bumping a pin. Each has its own extension identity, so tags such as annotations stay per
+# hub, and its own lockfile here: the upstream lockfiles are pinned for other rules_rust versions and
+# other repository names.
+core_crates = use_extension("//bazel/crates:core_extension.bzl", "crate")
+core_crates.render_config(platforms_template = "@opensovd_core//bazel:{triple}")
+core_crates.annotation(
+    crate = "aws-lc-sys",
+    patch_args = ["-p1"],
+    patches = [
+        "@opensovd_core//:patches/aws-lc-sys/001-qnx-compiler.patch",
+        "@opensovd_core//:patches/aws-lc-sys/002-qnx-aarch64-cpuid.patch",
+    ],
+    version = "=0.47.0",
+)
+core_crates.annotation(
+    crate = "if-addrs",
+    patch_args = ["-p1"],
+    patches = ["@opensovd_core//:patches/if-addrs/001-qnx-platforms.patch"],
+    version = "=0.15.0",
+)
+core_crates.annotation(
+    crate = "libc",
+    patch_args = ["-p1"],
+    patches = ["@opensovd_core//:patches/libc/001-qnx800-target-cfg.patch"],
+    version = "=0.2.191",
+)
+core_crates.annotation(
+    crate = "socket-pktinfo",
+    patch_args = ["-p1"],
+    patches = ["@opensovd_core//:patches/socket-pktinfo/001-qnx-platforms.patch"],
+    version = "=0.4.1",
+)
+core_crates.from_cargo(
+    name = "crate_index",
+    cargo_lockfile = "@opensovd_core//:Cargo.lock",
+    lockfile = "//bazel/crates:core.lock.json",
+    manifests = ["@opensovd_core//:Cargo.toml"],
+    skip_cargo_lockfile_overwrite = True,
+    supported_platform_triples = [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
+        "aarch64-unknown-nto-qnx710",
+        "wasm32-unknown-unknown",
+        "wasm32-wasip1",
+        "x86_64-pc-nto-qnx710",
+        "x86_64-pc-windows-msvc",
+        "x86_64-unknown-linux-gnu",
+        "x86_64-unknown-nixos-gnu",
+    ],
+)
+use_repo(core_crates, "crate_index")
+
+cda_crates = use_extension("//bazel/crates:cda_extension.bzl", "crate")
+cda_crates.render_config(platforms_template = "@classic-diagnostic-adapter//bazel:{triple}")
+cda_crates.annotation(
+    crate = "libc",
+    patch_args = ["-p1"],
+    patches = ["@classic-diagnostic-adapter//:patches/libc/001-qnx800-target-cfg.patch"],
+)
+cda_crates.annotation(
+    crate = "memmap2",
+    patch_args = ["-p1"],
+    patches = ["@classic-diagnostic-adapter//:patches/memmap2/001-qnx-posix-advice.patch"],
+    version = "=0.9.12",
+)
+cda_crates.annotation(
+    crate = "linkme-impl",
+    patch_args = ["-p1"],
+    patches = ["@classic-diagnostic-adapter//:patches/linkme-impl/001-qnx-elf.patch"],
+    version = "=0.3.38",
+)
+cda_crates.from_cargo(
+    name = "cda_crates",
+    cargo_lockfile = "@classic-diagnostic-adapter//:Cargo.lock",
+    lockfile = "//bazel/crates:cda.lock.json",
+    manifests = ["@classic-diagnostic-adapter//:Cargo.toml"],
+    skip_cargo_lockfile_overwrite = True,
+    supported_platform_triples = [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
+        "aarch64-unknown-nto-qnx710",
+        "wasm32-unknown-unknown",
+        "wasm32-wasip1",
+        "x86_64-pc-nto-qnx710",
+        "x86_64-pc-windows-msvc",
+        "x86_64-unknown-linux-gnu",
+        "x86_64-unknown-nixos-gnu",
+    ],
+)
+use_repo(
+    cda_crates,
+    "cda_crates",
+    cda_ed25519_dalek = "cda_crates__ed25519-dalek-2.2.0",
+)
+
+# Only sd-notify, which CDA's Linux build uses. CDA's CAN transport (tokio-socketcan-isotp, enabled
+# with --define can=true) is left out: CDA points it at its own tokio with override_target_lib, which
+# the lockfile stores as a canonical repository name that only exists while this module is root.
+can_crates = use_extension("//bazel/crates:can_extension.bzl", "crate")
+can_crates.spec(
+    package = "sd-notify",
+    version = "=0.5.0",
+)
+can_crates.from_specs(
+    name = "can_crates",
+    cargo_lockfile = "@classic-diagnostic-adapter//:can-Cargo.lock",
+    lockfile = "//bazel/crates:can.lock.json",
+)
+use_repo(can_crates, "can_crates")
+
+mbedtls_crates = use_extension("//bazel/crates:mbedtls_extension.bzl", "crate")
+mbedtls_crates.from_cargo(
+    name = "mbedtls_crates",
+    cargo_lockfile = "@mbedtls-rs//:Cargo.lock",
+    lockfile = "//bazel/crates:mbedtls.lock.json",
+    manifests = ["@mbedtls-rs//:Cargo.toml"],
+    skip_cargo_lockfile_overwrite = True,
+)
+use_repo(mbedtls_crates, "mbedtls_crates")
+
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "score_bazel_platforms", version = "1.3.0")
+
+bazel_dep(name = "score_bazel_cpp_toolchains", version = "1.1.0", dev_dependency = True)
+
+gcc = use_extension("@score_bazel_cpp_toolchains//extensions:gcc.bzl", "gcc", dev_dependency = True)
+gcc.toolchain(
+    name = "score_gcc_x86_64_toolchain",
+    target_cpu = "x86_64",
+    target_os = "linux",
+    use_default_package = True,
+    version = "12.2.0",
+)
+use_repo(gcc, "score_gcc_x86_64_toolchain")
+
+# Public gateway and CDA packages load Python rules, even when building non-Python targets.
+bazel_dep(name = "rules_python", version = "1.9.0")
+
+# Python 3.12: Required for testing infrastructure and code generation tools
+_PYTHON_VERSION = "3.12"
+
+python = use_extension(
+    "@rules_python//python/extensions:python.bzl",
+    "python",
+    dev_dependency = True,
+)
+python.toolchain(
+    is_default = True,
+    python_version = _PYTHON_VERSION,
+)
+
+pip = use_extension(
+    "@rules_python//python/extensions:pip.bzl",
+    "pip",
+)
+
+# Independent DNS-SD client for the gateway's Linux network integration test.
+pip.parse(
+    hub_name = "gateway_test_deps",
+    python_version = _PYTHON_VERSION,
+    requirements_lock = "//score/opensovd-core/tests:requirements.txt",
+)
+use_repo(pip, "gateway_test_deps")
+
+bazel_dep(name = "rules_shell", version = "0.8.0", dev_dependency = True)
+
+# Add GoogleTest dependency
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2", dev_dependency = True)
+
+# Rust rules for Bazel
+bazel_dep(name = "rules_rust", version = "0.70.0")
+
+# The same rules_rust as reference_integration, so CI here builds what it builds and the lockfiles in
+# bazel/crates are written in the format it reads. The patches only matter in a consumer, where this
+# module is not root; tests/bzlmod_consumer_test.py repeats this override there.
+single_version_override(
+    module_name = "rules_rust",
+    patch_strip = 1,
+    patches = [
+        # Partial backport of upstream rules_rust 0.71.1 (bazelbuild/rules_rust#4109): trust the
+        # lockfile of a non-root crate universe. Drop with rules_rust >= 0.71.1.
+        "//patches/rules_rust:002-crate-universe-trust-non-root-lockfile.patch",
+        # Cherry-pick of upstream rules_rust 5d40f13 (bazelbuild/rules_rust#4425): resolve crate
+        # annotation patches against the module that declares them. Drop with the first rules_rust
+        # release after 0.75.0.
+        "//patches/rules_rust:004-crate-universe-resolve-annotation-patches.patch",
+    ],
+    version = "0.68.2-score",
+)
+
+bazel_dep(name = "score_crates", version = "0.0.15")
+
+bazel_dep(name = "score_toolchains_rust", version = "0.10.1", dev_dependency = True)
+
+# Use the qualified Ferrocene toolchain for the supported Linux target.
+register_toolchains(
+    "@score_toolchains_rust//toolchains/ferrocene:ferrocene_x86_64_unknown_linux_gnu",
+    dev_dependency = True,
+)
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+
+# any further required individual rust creates shall get added below
+crate.spec(
+    package = "futures",
+    version = "0.3.31",
+)
+crate.spec(
+    package = "indexmap",
+    version = "2.11.4",
+)
+crate.spec(
+    package = "serde_json",
+    version = "1.0.143",
+)
+crate.spec(
+    package = "tracing",
+    version = "=0.1.41",
+)
+crate.spec(
+    features = [
+        "ansi",
+        "env-filter",
+        "fmt",
+        "std",
+    ],
+    package = "tracing-subscriber",
+    version = "=0.3.19",
+)
+crate.spec(
+    features = [
+        "macros",
+        "net",
+        "rt",
+        "sync",
+        "time",
+    ],
+    package = "tokio",
+    version = "1.47.1",
+)
+crate.from_specs(
+    name = "score_crate_index",
+    supported_platform_triples = [
+        "aarch64-unknown-linux-gnu",
+        "x86_64-unknown-linux-gnu",
+        "x86_64-unknown-none",
+    ],
+)
+use_repo(crate, "score_crate_index")
+
+# C/C++ rules for Bazel
+bazel_dep(name = "rules_cc", version = "0.2.25")
+
+# functional deps
+bazel_dep(name = "score_baselibs", version = "0.2.21")
+
+# NOTE: score_baselibs has flatbuffers@25.12.19 as a non-dev dependency and that one
+# transitively pulls grpc -> googleapis -> grpc-java@1.66.0 into all consumers.
+# grpc-java@1.66.0 contains a broken use_repo declaration that Bazel 8.x
+# rejects as a hard error.
+#
+# The upstream fix in flatbuffers (google/flatbuffers@2b8e4d3) upgrades grpc to
+# 1.76.0, which drops the problematic grpc-java@1.66.0 dependency. Until such
+# commit is included in a flatbuffers release, this direct dependency of a
+# transitive dependency serves as a mitigation.
+#
+# TODO: Remove below bazel_dep once flatbuffers releases a version which contains the following fix:
+# https://github.com/google/flatbuffers/commit/2b8e4d3af04a6c38c7a7e19460fc26faa3608c9e
+bazel_dep(name = "grpc", version = "1.76.0")
+
+# tooling
+bazel_dep(name = "score_tooling", version = "1.3.1")
+
+bazel_dep(name = "score_devcontainer", version = "1.15.0", dev_dependency = True)
+bazel_dep(name = "aspect_rules_lint", version = "2.3.0", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
+bazel_dep(name = "toolchains_llvm", version = "1.8.0", dev_dependency = True)
+
+# docs-as-code
+bazel_dep(name = "score_docs_as_code", version = "9.2.0")
+
+bazel_dep(name = "score_process_description", version = "2.2.5", dev_dependency = True)
+
+# Feature requirements that the component requirements in docs/ are derived from.
+# 0.6.3 is the first release with the diagnostics feature (feat__diagnostics).
+bazel_dep(name = "score_platform", version = "0.7.8", dev_dependency = True)
