@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-gX5U2nHalIUWzCG0qNb1+QjFGsQL8dXCBRrf6x1qigU=",
+    "strip_prefix": "tooling-3.2.0",
+    "url": "https://github.com/eclipse-score/tooling/archive/refs/tags/v3.2.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-JCiPYT4uGbSFik/G41yRY42aIdDmVnkOrvi5FyfSCPM="
+    }
+}
