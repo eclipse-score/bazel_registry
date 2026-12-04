@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-kmrT1Z3DmGp5SMtV/P/TVRzeMHMWo7txTWotCOPCVlo=",
+    "strip_prefix": "openssl-0.2.3",
+    "url": "https://github.com/eclipse-score/openssl/archive/refs/tags/v0.2.3.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-E/1yCWThtYKpWh2vyf1SJelhQn/FC1swsz71KayF8S0="
+    }
+}
