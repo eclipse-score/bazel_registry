@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-yn9QLth2KFZ0/bktzVD8NHqdUsR4Nq7UWi9Dv8Flels=",
+    "strip_prefix": "persistency-1.0.0",
+    "url": "https://github.com/eclipse-score/persistency/archive/refs/tags/v1.0.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-KorH6Rc1Gn5et28ZY0MrIjXirPoKjqikw/hO3ZzbzUI="
+    }
+}
