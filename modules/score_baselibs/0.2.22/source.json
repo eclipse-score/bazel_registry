@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-uBR2qjXGCi1/oZou2/capvJAST99QXaa43ZNQ3jEDnE=",
+    "strip_prefix": "baselibs-0.2.22",
+    "url": "https://github.com/eclipse-score/baselibs/archive/refs/tags/v0.2.22.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-jNwUfGW7KtUlfSZtOyQl5Bmz3KEFRKnKrk7OFjkgybE="
+    }
+}
