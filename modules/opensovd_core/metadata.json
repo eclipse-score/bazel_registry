@@ -1,0 +1,17 @@
+{
+    "homepage": "https://github.com/eclipse-opensovd/opensovd-core",
+    "periodic-pull": true,
+    "maintainers": [
+        {
+            "name": "Frank Scholter Peres",
+            "email": "frank.scholter_peres@mercedes-benz.com",
+            "github": "FScholPer",
+            "github_user_id": 145544737
+        }
+    ],
+    "repository": [
+        "github:eclipse-opensovd/opensovd-core"
+    ],
+    "versions": [],
+    "yanked_versions": {}
+}
