@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-nd6FGF70t9MAVFc8rCCG6UCFEa6vDdxOyswxkY8UC0c=",
+    "strip_prefix": "lifecycle-0.12.0",
+    "url": "https://github.com/eclipse-score/lifecycle/archive/refs/tags/v0.12.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-ArBli6rRw0Kxs/Dtkv+dQ7DERLJZq+CqKlAlau95tX8="
+    }
+}
