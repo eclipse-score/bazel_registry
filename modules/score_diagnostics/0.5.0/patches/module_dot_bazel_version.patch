@@ -1,0 +1,13 @@
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -10,7 +10,9 @@
+ #
+ # SPDX-License-Identifier: Apache-2.0
+ # *******************************************************************************
+-module(name = "score_diagnostics")
++module(name = "score_diagnostics",
++    version = "0.5.0"
++)
+ 
+ # Core, CDA and mbedtls-rs are fetched as plain source archives, not as Bazel modules, so
+ # their pins stay in this module and consumers see only score_diagnostics. Their own
