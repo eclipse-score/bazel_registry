@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-XrAgeOvB12/nn1jOBVru0IwD5JkiH+3RG4Thw4gLdIE=",
+    "strip_prefix": "docs-as-code-10.0.0",
+    "url": "https://github.com/eclipse-score/docs-as-code/archive/refs/tags/v10.0.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-+BoyhKDhIF6pr56S/NW94v09d8Bj/NXU499xNQk4Kak="
+    }
+}
