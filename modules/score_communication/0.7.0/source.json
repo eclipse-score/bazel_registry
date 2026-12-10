@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-FVsyF+gLtISlI5Utnem4+xBSIcxJzThw6Og44nQEzg4=",
+    "strip_prefix": "communication-0.7.0",
+    "url": "https://github.com/eclipse-score/communication/archive/refs/tags/v0.7.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-BtUOROK4J6OcE16Wne5i8fqKvMEHOQGfl8lQRAJYttg="
+    }
+}
