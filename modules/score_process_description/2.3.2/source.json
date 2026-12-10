@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-ibNbTwe3+szveJl9VBxh0wQW9dwCwRYfLeiomnwep/Q=",
+    "strip_prefix": "process_description-2.3.2",
+    "url": "https://github.com/eclipse-score/process_description/archive/refs/tags/v2.3.2.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-pYY++spHFf6WW09PdNorTyR/b4525APeTCqgCRe7Gmo="
+    }
+}
