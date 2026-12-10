@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-8a5QX40f0NTfHkwGl5nuObRinxveJg/N3QmuXghH8Y8=",
+    "strip_prefix": "kyron-1.0.1",
+    "url": "https://github.com/eclipse-score/kyron/archive/refs/tags/v1.0.1.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-1a1Fxw/DlSyj+uF1ZDRWY3F9IK3p8gpUJvKaNyiIWGg="
+    }
+}
