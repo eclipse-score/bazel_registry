@@ -1,0 +1,8 @@
+{
+    "homepage": "https://github.com/eclipse-score/inc_ecu_model",
+    "periodic-pull": true,
+    "repository": [
+        "github:eclipse-score/inc_ecu_model"
+    ],
+    "versions": []
+}
