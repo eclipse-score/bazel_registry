@@ -1,0 +1,22 @@
+{
+    "homepage": "https://github.com/eclipse-score/inc_ecu_model",
+    "periodic-pull": true,
+    "maintainers": [
+        {
+            "name": "Jan Schlosser",
+            "email": "Jan.Schlosser@bmw.de",
+            "github": "castler",
+            "github_user_id": 3033530
+        },
+        {
+            "name": "Melody",
+            "email": "melody.ma@batw.bmwgroup.com",
+            "github": "melodyoncode",
+            "github_user_id": 222345951
+        }
+    ],
+    "repository": [
+        "github:eclipse-score/inc_ecu_model"
+    ],
+    "versions": []
+}
