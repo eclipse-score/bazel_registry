@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-0POPFXzR4ZrMA3P8bHmz0j+4nt3RnW29IvQXah0p8AE=",
+    "strip_prefix": "time-0.6.0",
+    "url": "https://github.com/eclipse-score/time/archive/refs/tags/v0.6.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-sgJFuc1vqAp+NbOekFYlLBtIpeMRpsiN0ni26z4JX+Y="
+    }
+}
