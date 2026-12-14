@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-gtiMcG75r4RlRYwI4OL0FL+MAzzHWFa6ft2YJIMm5fc=",
+    "strip_prefix": "tools-0.0.6",
+    "url": "https://github.com/eclipse-score/tools/archive/refs/tags/v0.0.6.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-hgAIWxV+J6xnaSTkkfLnzmlGq7BiNXRdkQU06YWf7K4="
+    }
+}

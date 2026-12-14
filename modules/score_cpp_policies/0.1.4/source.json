@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-3b2LxU2nyLXWtBGzKVYLrcoA0aJTJ/rB3CWrOjPlltg=",
+    "strip_prefix": "score_cpp_policies-0.1.4",
+    "url": "https://github.com/eclipse-score/score_cpp_policies/archive/refs/tags/v0.1.4.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-vzMNSvmHW2siC8yLEgvnBbOEPqkbc585BRAoPQDraX0="
+    }
+}
