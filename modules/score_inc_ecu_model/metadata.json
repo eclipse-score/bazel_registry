@@ -18,5 +18,7 @@
     "repository": [
         "github:eclipse-score/inc_ecu_model"
     ],
-    "versions": []
+    "versions": [
+        "0.0.1"
+    ]
 }
