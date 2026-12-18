@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-WS9shcclnluE0enNQ09bHRBBIM2iiZi1mCPhHg1xQzo=",
+    "strip_prefix": "itf-1.0.1",
+    "url": "https://github.com/eclipse-score/itf/archive/refs/tags/v1.0.1.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-yor6zf95FoYhYPRyunY3qqTjUobWZXmwF1/fLRU/Xs4="
+    }
+}
