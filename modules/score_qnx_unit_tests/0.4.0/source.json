@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-5YjK1nC7g8i2+nnutPtxgfM5zy6sWVIAJ2Q7Dx4WSPg=",
+    "strip_prefix": "qnx_unit_tests-0.4.0",
+    "url": "https://github.com/eclipse-score/qnx_unit_tests/archive/refs/tags/0.4.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-QIuApQ6F43Bpfrg07SQzMuNJcwh70BzhoMQSjEZXezA="
+    }
+}
