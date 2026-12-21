@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-AGUwmMzWniYJ9Q1FXY/v9A0VSnowEplXnFEkI4Uf/fg=",
+    "strip_prefix": "baselibs-0.4.0",
+    "url": "https://github.com/eclipse-score/baselibs/archive/refs/tags/v0.4.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-GOfxZcIQy9yPUIH7XUQ5tIaS7FTlexGu9PVM9E0m18E="
+    }
+}
