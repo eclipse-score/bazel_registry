@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-9s8yni3b9/p9LJCG/dQllAhk2awHbBpEBhggiXYmhbw=",
+    "strip_prefix": "config_management-1.1.0",
+    "url": "https://github.com/eclipse-score/config_management/archive/refs/tags/v1.1.0.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-dnUwQCyEVKVWR49CiSjrMowzgrkw5NlvoSH2KsVFsos="
+    }
+}

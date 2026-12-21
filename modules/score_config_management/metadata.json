@@ -19,6 +19,7 @@
         "github:eclipse-score/config_management"
     ],
     "versions": [
+        "1.1.0",
         "0.3.8",
         "0.3.7",
         "0.3.6",
