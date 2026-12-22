@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-B9ruCYnwy2Ald3/ByxUwhZp+uw+aSfSKND+rozo7pe4=",
+    "strip_prefix": "bazel_cpp_toolchains-1.1.1-rc1",
+    "url": "https://github.com/eclipse-score/bazel_cpp_toolchains/archive/refs/tags/v1.1.1-rc1.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-upQgv0g5QTy4VpgSOEdwV+u6dCJhiCywnY1uoWHITOc="
+    }
+}
