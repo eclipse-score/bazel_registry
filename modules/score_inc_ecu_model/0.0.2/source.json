@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-BbUDOLyubGoB0CsIk/+N7JsOvBPIu0NlFm1hwglFA7s=",
+    "strip_prefix": "inc_ecu_model-0.0.2",
+    "url": "https://github.com/eclipse-score/inc_ecu_model/archive/refs/tags/v0.0.2.tar.gz",
+    "archive_type": "tar.gz",
+    "patch_strip": 1,
+    "patches": {
+        "module_dot_bazel_version.patch": "sha256-THDhrzBgYoLH1ndr2yAmHieRK8/xGhNZElPzGr8NT6w="
+    }
+}

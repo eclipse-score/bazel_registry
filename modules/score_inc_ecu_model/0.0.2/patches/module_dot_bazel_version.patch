@@ -1,0 +1,13 @@
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -10,7 +10,9 @@
+ #
+ # SPDX-License-Identifier: Apache-2.0
+ # *******************************************************************************
+-module(name = "score_inc_ecu_model")
++module(name = "score_inc_ecu_model",
++    version = "0.0.2"
++)
+ 
+ # Dependencies that will get propagated to our users as transitive dependencies
+ bazel_dep(name = "bazel_skylib", version = "1.9.0")
