@@ -154,8 +154,11 @@ def parse_MODULE_file_content(content: str) -> ModuleFileContent:  # noqa: N802
             to_insert = ","
         # unsure if the amount of spaces here is okay or should be dynamic?
         if not has_version:
-            to_insert += '\n    version = ""'
+            to_insert += '\n    version = "",'
             to_insert += "\n"
+
+        if not module_content.startswith("\n"):
+            module_content = "\n    " + module_content.lstrip()
 
         # replacing the entire module() block seemed easier than adding it
         new_module = "module(" + module_content.rstrip() + to_insert + ")"

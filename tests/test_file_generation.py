@@ -307,7 +307,7 @@ bazel_dep(name = "protobuf", version = "21.7")
         assert mod_file.raw_content is module_content_str
         mod_file_placeholder_content = """module(
     name = "score_demo",
-    version = ""
+    version = "",
 )
 
 bazel_dep(name = "rules_python", version = "0.26.0")
@@ -348,7 +348,7 @@ bazel_dep(name = "protobuf", version = "21.7")
         assert (
             """module(
     name = "score_demo",
-    version = "1.5.0"
+    version = "1.5.0",
 )"""
             in module_content
         )

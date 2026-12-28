@@ -65,6 +65,11 @@ class TestModuleFileParsing:
         assert 'version = ""' in parsed.content
         assert parsed.version is None
 
+    def test_missing_version_is_inserted_formatted(self):
+        content = 'module(name = "score_demo")\n'
+        expected = 'module(\n    name = "score_demo",\n    version = "",\n)\n'
+        assert parse_MODULE_file_content(content).content == expected
+
     def test_parse_minimal_module_declaration(self):
         content = 'module(name="score_demo")\nbazel_dep("platform", version="1.0.0)"'
         parsed = parse_MODULE_file_content(content)
